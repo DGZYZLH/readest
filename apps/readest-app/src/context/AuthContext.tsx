@@ -15,6 +15,7 @@ import { supabase } from '@/utils/supabase';
 import { claimGiftCards } from '@/libs/payment/gift/client';
 import { fetchSyncDevices, hasDeviceLimit } from '@/libs/syncDevices';
 import posthog from 'posthog-js';
+import { isLocalOnlyBuild } from '@/services/environment';
 
 interface AuthContextType {
   token: string | null;
@@ -44,6 +45,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signingOut = useRef(false);
 
   useEffect(() => {
+    if (isLocalOnlyBuild()) {
+      setToken(null);
+      setUser(null);
+      return;
+    }
+
     type Session = { access_token: string; refresh_token: string; user: User };
     // The SDK's latest report, so a device check that answers late can't
     // publish a session that has changed or ended since.

@@ -1,4 +1,4 @@
-import { isWebAppPlatform } from '@/services/environment';
+import { isLocalOnlyBuild, isWebAppPlatform } from '@/services/environment';
 import { downloadFile } from '@/libs/storage';
 import type { AppService } from '@/types/system';
 import type { ProgressHandler } from '@/utils/transfer';
@@ -148,6 +148,7 @@ export const fetchManifest = async (
   appService: AppService,
   opts?: { download?: BytesDownloader; force?: boolean },
 ): Promise<WordLensManifest | null> => {
+  if (isLocalOnlyBuild()) return null;
   if (manifestPromise && !opts?.force) return manifestPromise;
   const download = getDownloader(appService, opts?.download);
   manifestPromise = (async () => {

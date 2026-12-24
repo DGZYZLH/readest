@@ -1,4 +1,4 @@
-import environmentConfig, { isTauriAppPlatform } from '@/services/environment';
+import environmentConfig, { isLocalOnlyBuild, isTauriAppPlatform } from '@/services/environment';
 import { getRuntimeConfig } from '@/services/runtimeConfig';
 import { isCJKEnv } from '@/utils/misc';
 import { getFilename } from '@/utils/path';
@@ -57,7 +57,7 @@ const getAdditionalCJKFontLinks = () => {
   return `
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans-webfont@1.0.4/misans-l3/misans-l3/result.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lxgw-wenkai-screen-web/1.520.0/lxgwwenkaigbscreen/result.css" crossorigin="anonymous" />
-  ${hostedCJKFonts
+  ${(isLocalOnlyBuild() ? [] : hostedCJKFonts)
     .map(
       (family) =>
         `<link rel='stylesheet' href='${fontBaseUrl}/${encodeURIComponent(family)}/result.css' crossorigin="anonymous" />`,

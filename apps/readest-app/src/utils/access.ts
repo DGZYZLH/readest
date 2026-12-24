@@ -10,6 +10,7 @@ import {
 import { isWebAppPlatform } from '@/services/environment';
 import { getDailyUsage } from '@/services/translators/dailyUsage';
 import { getRuntimeConfig } from '@/services/runtimeConfig';
+import { isLocalOnlyBuild } from '@/services/environment';
 
 interface Token {
   plan: UserPlan;
@@ -187,6 +188,7 @@ export const PREMIUM_PLANS: readonly UserPlan[] = ['plus', 'pro'];
  * window-injected config does not exist.
  */
 export const isSelfHosted = (): boolean =>
+  isLocalOnlyBuild() ||
   getRuntimeConfig()?.selfHosted === true ||
   // `??` would stop at an empty string, so an explicitly blank SELF_HOSTED
   // would mask NEXT_PUBLIC_SELF_HOSTED. `||` falls through on empty too.

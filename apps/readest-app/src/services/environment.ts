@@ -11,15 +11,20 @@ declare global {
 
 export const isTauriAppPlatform = () => process.env['NEXT_PUBLIC_APP_PLATFORM'] === 'tauri';
 export const isWebAppPlatform = () => process.env['NEXT_PUBLIC_APP_PLATFORM'] === 'web';
+export const isLocalOnlyBuild = () => process.env['NEXT_PUBLIC_LOCAL_ONLY'] === 'true';
 export const hasCli = () => window.__READEST_CLI_ACCESS === true;
 export const isPWA = () => window.matchMedia('(display-mode: standalone)').matches;
-export const getBaseUrl = () =>
-  getRuntimeConfig()?.apiBaseUrl ??
-  process.env['API_BASE_URL'] ??
-  process.env['NEXT_PUBLIC_API_BASE_URL'] ??
-  READEST_WEB_BASE_URL;
+export const getBaseUrl = () => {
+  if (isLocalOnlyBuild()) return '';
+  return (
+    getRuntimeConfig()?.apiBaseUrl ??
+    process.env['API_BASE_URL'] ??
+    process.env['NEXT_PUBLIC_API_BASE_URL'] ??
+    READEST_WEB_BASE_URL
+  );
+};
 export const getNodeBaseUrl = () =>
-  process.env['NEXT_PUBLIC_NODE_BASE_URL'] ?? READEST_NODE_BASE_URL;
+  isLocalOnlyBuild() ? '' : process.env['NEXT_PUBLIC_NODE_BASE_URL'] ?? READEST_NODE_BASE_URL;
 
 /**
  * Whether window move/resize has to be driven from JS with pointer events.
